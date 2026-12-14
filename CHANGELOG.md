@@ -4,7 +4,7 @@ All notable changes to FreshPi are documented in this file. The format is based 
 [Keep a Changelog](https://keepachangelog.com/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.0.3] - 2026-12-14
 
 ### Added
 

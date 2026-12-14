@@ -1,6 +1,6 @@
 [project]
 name = "freshpi"
-version = "0.0.1"
+version = "0.0.3"
 description = "Reinstall Raspberry Pis over the network"
 requires-python = ">=3.9"
 
