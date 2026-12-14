@@ -629,6 +629,16 @@ def test_add_rejects_bad_root_size(env, size):
     assert SERIAL not in cli(env, "list").stdout
 
 
+def test_add_warns_on_sd_card_without_root_size(env):
+    r = cli(env, "add", SERIAL, "--model", "pi5", "--target", "/dev/mmcblk0")
+    assert r.returncode == 0
+    assert "warning:" in r.stderr and "--root-size 16G" in r.stderr
+    r = cli(env, "add", SERIAL, "--model", "pi5", "--target", "/dev/mmcblk0", "--root-size", "16G")
+    assert r.returncode == 0 and r.stderr == ""
+    r = cli(env, "add", SERIAL, "--model", "pi5", "--target", "/dev/nvme0n1")
+    assert r.returncode == 0 and r.stderr == ""
+
+
 def test_freshpi_hostkeys_generates_and_masks(tmp_path):
     root = tmp_path / "rootfs"
     (root / "etc/ssh").mkdir(parents=True)

@@ -465,6 +465,10 @@ def cmd_add(args) -> None:
     split = f", root {args.root_size} MiB + data" if args.root_size else ""
     print(f"added {serial} ({args.model}, target {args.target}{split}) as "
           f"{hostname_for(serial, state['pis'][serial])}")
+    if args.target.startswith("/dev/mmcblk") and not args.root_size:
+        print("warning: no --root-size on SD card target; root will take the whole card with no "
+              "data partition (pass --root-size 16G to leave partition 3 for a data/encrypted "
+              "volume)", file=sys.stderr)
 
 
 def cmd_remove(args) -> None:

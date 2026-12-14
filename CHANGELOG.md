@@ -15,6 +15,8 @@ All notable changes to FreshPi are documented in this file. The format is based 
   the inventory (`freshpi_root_mib`). Before splitting, the installer sets its clock from the
   server's HTTP `Date` header: at 1970 (no RTC, no NTP) `resize2fs` refuses the image's root.
   Needs a rebuilt and deployed payload (`installer/freshpi-split`).
+- `freshpi add` warns on stderr when targeting an SD card (`/dev/mmcblk*`) without `--root-size`,
+  since root will take the whole card with no third data partition.
 
 ## [0.0.2] - 2026-11-04
 
